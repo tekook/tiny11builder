@@ -211,7 +211,7 @@ $packagePrefixes = 'AppUp.IntelManagementandSecurityStatus',
 'Microsoft.BingWeather',
 'Microsoft.Copilot',
 'Microsoft.Windows.CrossDevice',
-'Microsoft.GamingApp',
+#'Microsoft.GamingApp',
 'Microsoft.GetHelp',
 'Microsoft.Getstarted',
 'Microsoft.Microsoft3DViewer',
@@ -240,12 +240,12 @@ $packagePrefixes = 'AppUp.IntelManagementandSecurityStatus',
 'Microsoft.WindowsMaps',
 'Microsoft.WindowsSoundRecorder',
 'Microsoft.WindowsTerminal',
-'Microsoft.Xbox.TCUI',
-'Microsoft.XboxApp',
-'Microsoft.XboxGameOverlay',
-'Microsoft.XboxGamingOverlay',
-'Microsoft.XboxIdentityProvider',
-'Microsoft.XboxSpeechToTextOverlay',
+#'Microsoft.Xbox.TCUI',
+#'Microsoft.XboxApp',
+#'Microsoft.XboxGameOverlay',
+#'Microsoft.XboxGamingOverlay',
+#'Microsoft.XboxIdentityProvider',
+#'Microsoft.XboxSpeechToTextOverlay',
 'Microsoft.YourPhone',
 'Microsoft.ZuneMusic',
 'Microsoft.ZuneVideo',
@@ -253,7 +253,7 @@ $packagePrefixes = 'AppUp.IntelManagementandSecurityStatus',
 'MicrosoftCorporationII.QuickAssist',
 'MSTeams',
 'MicrosoftTeams', 
-'Microsoft.WindowsTerminal',
+#'Microsoft.WindowsTerminal',
 'Microsoft.549981C3F5F10'
 
 $packagesToRemove = $packages | Where-Object {
@@ -268,9 +268,9 @@ Write-Output "Removing Edge:"
 Remove-Item -Path "$ScratchDisk\scratchdir\Program Files (x86)\Microsoft\Edge" -Recurse -Force | Out-Null
 Remove-Item -Path "$ScratchDisk\scratchdir\Program Files (x86)\Microsoft\EdgeUpdate" -Recurse -Force | Out-Null
 Remove-Item -Path "$ScratchDisk\scratchdir\Program Files (x86)\Microsoft\EdgeCore" -Recurse -Force | Out-Null
-& 'takeown' '/f' "$ScratchDisk\scratchdir\Windows\System32\Microsoft-Edge-Webview" '/r' | Out-Null
-& 'icacls' "$ScratchDisk\scratchdir\Windows\System32\Microsoft-Edge-Webview" '/grant' "$($adminGroup.Value):(F)" '/T' '/C' | Out-Null
-Remove-Item -Path "$ScratchDisk\scratchdir\Windows\System32\Microsoft-Edge-Webview" -Recurse -Force | Out-Null
+#& 'takeown' '/f' "$ScratchDisk\scratchdir\Windows\System32\Microsoft-Edge-Webview" '/r' | Out-Null
+#& 'icacls' "$ScratchDisk\scratchdir\Windows\System32\Microsoft-Edge-Webview" '/grant' "$($adminGroup.Value):(F)" '/T' '/C' | Out-Null
+#Remove-Item -Path "$ScratchDisk\scratchdir\Windows\System32\Microsoft-Edge-Webview" -Recurse -Force | Out-Null
 Write-Output "Removing OneDrive:"
 & 'takeown' '/f' "$ScratchDisk\scratchdir\Windows\System32\OneDriveSetup.exe" | Out-Null
 & 'icacls' "$ScratchDisk\scratchdir\Windows\System32\OneDriveSetup.exe" '/grant' "$($adminGroup.Value):(F)" '/T' '/C' | Out-Null
